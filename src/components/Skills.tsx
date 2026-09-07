@@ -1,99 +1,137 @@
 import React from 'react';
-import { Code, Database, Brain, Wrench } from 'lucide-react';
+import {
+  Code,
+  Brain,
+  Database,
+  Globe,
+  Wrench,
+  Sparkles,
+  BarChart,
+  Check
+} from 'lucide-react';
 
-const Skills = () => {
+const Skills: React.FC = () => {
   const skillCategories = [
     {
-      icon: Code,
-      title: 'Frontend Development',
-      color: 'from-blue-500 to-cyan-500',
+      icon: Brain,
+      title: 'AI / ML & Data Analytics',
+      accent: 'from-purple-500 to-indigo-500',
+      tagColor: 'text-purple-300 bg-purple-950/60 border-purple-800/60',
+      description: 'Core focus on machine learning algorithms, deep learning, NLP, and business intelligence.',
       skills: [
-        { name: 'HTML5', level: 95 },
-        { name: 'CSS3', level: 90 },
-        { name: 'JavaScript', level: 88 },
-        { name: 'React', level: 85 },
-        { name: 'Tailwind CSS', level: 92 }
+        'Machine Learning',
+        'Deep Learning',
+        'NLP (Natural Language Processing)',
+        'Computer Vision',
+        'Data Analytics',
+        'Power BI Dashboards',
+        'scikit-learn',
+        'TensorFlow'
       ]
+    },
+    {
+      icon: Code,
+      title: 'Programming & Query Languages',
+      accent: 'from-blue-500 to-cyan-500',
+      tagColor: 'text-blue-300 bg-blue-950/60 border-blue-800/60',
+      description: 'Languages for data scripting, query execution, and high-performance applications.',
+      skills: ['Python', 'SQL', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3']
     },
     {
       icon: Database,
-      title: 'Backend Development',
-      color: 'from-emerald-500 to-teal-500',
-      skills: [
-        { name: 'Node.js', level: 82 },
-        { name: 'Python', level: 88 },
-        { name: 'Java', level: 75 },
-        { name: 'APIs', level: 80 },
-        { name: 'Databases', level: 78 }
-      ]
+      title: 'Databases & Cloud Storage',
+      accent: 'from-emerald-500 to-teal-500',
+      tagColor: 'text-emerald-300 bg-emerald-950/60 border-emerald-800/60',
+      description: 'Relational & NoSQL database management, query design, and cloud databases.',
+      skills: ['MySQL', 'MongoDB', 'Supabase', 'Relational Schemas', 'Query Optimization']
     },
     {
-      icon: Brain,
-      title: 'AI/ML & Data Science',
-      color: 'from-purple-500 to-pink-500',
-      skills: [
-        { name: 'Machine Learning', level: 70 },
-        { name: 'Data Science', level: 68 },
-        { name: 'Data Visualization', level: 75 },
-        { name: 'Python Libraries', level: 72 },
-        { name: 'Statistics', level: 65 }
-      ]
+      icon: Globe,
+      title: 'Web & Backend Development',
+      accent: 'from-cyan-500 to-indigo-500',
+      tagColor: 'text-cyan-300 bg-cyan-950/60 border-cyan-800/60',
+      description: 'Full-stack application architecture and API microservices.',
+      skills: ['Flask', 'React.js', 'Node.js', 'REST APIs', 'Bootstrap', 'Tailwind CSS']
     },
     {
       icon: Wrench,
-      title: 'Tools & Technologies',
-      color: 'from-orange-500 to-red-500',
-      skills: [
-        { name: 'Git/GitHub', level: 85 },
-        { name: 'VS Code', level: 95 },
-        { name: 'Linux', level: 70 },
-        { name: 'Responsive Design', level: 90 },
-        { name: 'Problem Solving', level: 88 }
-      ]
+      title: 'Tools & Platforms',
+      accent: 'from-amber-500 to-orange-500',
+      tagColor: 'text-amber-300 bg-amber-950/60 border-amber-800/60',
+      description: 'Development environment, version control, model prototyping, and deployment.',
+      skills: ['Git', 'GitHub', 'VS Code', 'Jupyter Notebook', 'Postman', 'Vercel']
     }
   ];
 
   return (
-    <section id="skills" className="py-20 bg-gray-50">
+    <section id="skills" className="py-24 relative bg-slate-950 glow-mesh">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
-            Skills & Expertise
+        
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-mono mb-3">
+            <Sparkles size={13} />
+            <span>TECHNICAL PROFICIENCIES</span>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Skills & <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-emerald-400">Expertise</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            A comprehensive overview of my technical skills and ongoing learning journey
+          <p className="mt-4 text-base sm:text-lg text-slate-400">
+            A comprehensive overview of my technical stack across Data Science, AI/ML, and Full-Stack development.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          {skillCategories.map(({ icon: Icon, title, color, skills }) => (
-            <div key={title} className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300">
-              <div className="flex items-center mb-8">
-                <div className={`w-16 h-16 rounded-xl bg-gradient-to-r ${color} flex items-center justify-center mr-4`}>
-                  <Icon className="text-white" size={28} />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900">{title}</h3>
-              </div>
-
-              <div className="space-y-6">
-                {skills.map(({ name, level }) => (
-                  <div key={name}>
-                    <div className="flex justify-between mb-2">
-                      <span className="text-gray-700 font-medium">{name}</span>
-                      <span className="text-gray-500 text-sm">{level}%</span>
+        {/* Skill Category Cards Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {skillCategories.map((category, idx) => {
+            const Icon = category.icon;
+            const isWide = idx === 0; // AI/ML gets emphasis or first position
+            return (
+              <div
+                key={category.title}
+                className={`glass-card rounded-3xl p-7 border border-slate-800 hover:border-indigo-500/40 transition-all duration-300 flex flex-col justify-between group ${
+                  isWide ? 'lg:col-span-2' : ''
+                }`}
+              >
+                <div>
+                  <div className="flex items-center gap-3.5 mb-4">
+                    <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${category.accent} p-[1px] shadow-md`}>
+                      <div className="w-full h-full bg-slate-950 rounded-[15px] flex items-center justify-center">
+                        <Icon className="text-white" size={22} />
+                      </div>
                     </div>
-                    <div className="w-full bg-gray-200 rounded-full h-3">
-                      <div
-                        className={`h-3 rounded-full bg-gradient-to-r ${color} transition-all duration-1000 ease-out`}
-                        style={{ width: `${level}%` }}
-                      />
+                    <div>
+                      <h3 className="text-lg font-bold text-white group-hover:text-indigo-300 transition-colors">
+                        {category.title}
+                      </h3>
+                      <p className="text-xs text-slate-400 font-mono">
+                        {category.skills.length} core technologies
+                      </p>
                     </div>
                   </div>
-                ))}
+
+                  <p className="text-slate-400 text-xs sm:text-sm leading-relaxed mb-6">
+                    {category.description}
+                  </p>
+                </div>
+
+                {/* Skill Chips */}
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {category.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border ${category.tagColor} transition-transform hover:scale-105 duration-150`}
+                    >
+                      <Check size={12} className="opacity-75" />
+                      {skill}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
+
       </div>
     </section>
   );

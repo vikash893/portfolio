@@ -1,23 +1,40 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
-import Skills from './components/Skills';
+import Experience from './components/Experience';
 import Projects from './components/Projects';
-import Interests from './components/Interests';
+import Skills from './components/Skills';
+import EducationCertifications from './components/EducationCertifications';
+import ResumeSection from './components/ResumeSection';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 function App() {
+  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
+
+  const openResumeModal = () => {
+    setIsResumeModalOpen(true);
+  };
+
+  const closeResumeModal = () => {
+    setIsResumeModalOpen(false);
+  };
+
   return (
-    <div className="min-h-screen bg-white">
-      <Header />
+    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white font-sans">
+      <Header onOpenResume={openResumeModal} />
       <main>
-        <Hero />
+        <Hero onOpenResume={openResumeModal} />
         <About />
-        <Skills />
+        <Experience />
         <Projects />
-        <Interests />
+        <Skills />
+        <EducationCertifications />
+        <ResumeSection
+          isModalOpen={isResumeModalOpen}
+          onCloseModal={closeResumeModal}
+        />
         <Contact />
       </main>
       <Footer />

@@ -1,7 +1,19 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter, Instagram } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  Github,
+  Linkedin,
+  Copy,
+  Check,
+  Sparkles,
+  MessageSquare,
+  ArrowUpRight
+} from 'lucide-react';
 
-const Contact = () => {
+const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -9,12 +21,25 @@ const Contact = () => {
     message: ''
   });
 
+  const [copiedField, setCopiedField] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+
+  const copyToClipboard = (text: string, field: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 2500);
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
-    console.log('Form submitted:', formData);
-    // Reset form
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    if (!formData.name || !formData.email || !formData.message) return;
+    
+    // Simulate submission
+    setSubmitted(true);
+    setTimeout(() => {
+      setSubmitted(false);
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    }, 4000);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -24,54 +49,245 @@ const Contact = () => {
     });
   };
 
-  const contactInfo = [
+  const contactCards = [
     {
       icon: Mail,
-      title: 'Email',
-      value: 'bhardwajvikash240@gmail.com',
-      href: 'mailto:bhardwajvikash240@gmail.com',
-      color: 'text-blue-600'
+      title: 'Email Address',
+      value: 'vikashbhardwaj430@gmail.com',
+      actionText: 'Copy Email',
+      actionUrl: 'mailto:vikashbhardwaj430@gmail.com',
+      color: 'from-blue-500 to-indigo-500',
+      textColor: 'text-indigo-400',
+      id: 'email'
     },
     {
       icon: Phone,
-      title: 'Phone',
-      value: '+91 70XXXXXXX',
-      href: 'tel:+9170XXXXXXX',
-      color: 'text-emerald-600'
+      title: 'Phone Number',
+      value: '+91 7015283332',
+      actionText: 'Copy Phone',
+      actionUrl: 'tel:+917015283332',
+      color: 'from-emerald-500 to-teal-500',
+      textColor: 'text-emerald-400',
+      id: 'phone'
     },
     {
       icon: MapPin,
       title: 'Location',
-      value: 'Gurgaon , India',
-      href: '#',
-      color: 'text-orange-600'
+      value: 'Palwal, Haryana, India',
+      actionText: 'View Location',
+      actionUrl: 'https://maps.google.com/?q=Palwal,Haryana,India',
+      color: 'from-orange-500 to-amber-500',
+      textColor: 'text-orange-400',
+      id: 'location'
     }
   ];
 
-  const socialLinks = [
-    {
-      icon: Github,
-      name: 'GitHub',
-      href: 'https://github.com/vikash893',
-      color: 'hover:text-gray-900'
-    },
-    {
-      icon: Linkedin,
-      name: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/vikash-bhardwaj-ab16b5325/',
-      color: 'hover:text-blue-600'
-    },
-    {
-      icon: Instagram,
-      name: 'Instagram',
-      href: '#',
-      color: 'hover:text-pink-500'
-    }
-  ];
+  return (
+    <section id="contact" className="py-24 relative bg-slate-950 glow-mesh border-t border-slate-900">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-mono mb-3">
+            <Sparkles size={13} />
+            <span>LET'S CONNECT</span>
+          </div>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Get in <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-emerald-400">Touch</span>
+          </h2>
+          <p className="mt-4 text-base sm:text-lg text-slate-400">
+            Have a project in mind, an opportunity, or just want to chat about AI/ML & Data Analytics?
+          </p>
+        </div>
 
-  // return (
-  //  
-  // );
+        <div className="grid lg:grid-cols-12 gap-12">
+          
+          {/* Left Column: Direct Contact Info & Socials */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-4">
+              {contactCards.map((card) => {
+                const Icon = card.icon;
+                const isCopied = copiedField === card.id;
+
+                return (
+                  <div
+                    key={card.title}
+                    className="glass-card rounded-2xl p-5 border border-slate-800 hover:border-slate-700 transition-all flex items-center justify-between group"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${card.color} p-[1px]`}>
+                        <div className="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center">
+                          <Icon size={20} className={card.textColor} />
+                        </div>
+                      </div>
+                      <div>
+                        <span className="text-xs text-slate-400 font-mono block">{card.title}</span>
+                        <a
+                          href={card.actionUrl}
+                          className="text-sm sm:text-base font-semibold text-white hover:text-indigo-400 transition-colors"
+                        >
+                          {card.value}
+                        </a>
+                      </div>
+                    </div>
+
+                    {card.id !== 'location' ? (
+                      <button
+                        onClick={() => copyToClipboard(card.value, card.id)}
+                        className="p-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-slate-400 hover:text-white hover:bg-slate-800 transition-all"
+                        title={`Copy ${card.title}`}
+                      >
+                        {isCopied ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
+                      </button>
+                    ) : (
+                      <a
+                        href={card.actionUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="p-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-slate-400 hover:text-white hover:bg-slate-800 transition-all"
+                      >
+                        <ArrowUpRight size={16} />
+                      </a>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Social Connection Cards */}
+            <div className="glass-card rounded-3xl p-6 border border-slate-800 space-y-4">
+              <h4 className="text-base font-bold text-white">Connect Across Platforms</h4>
+              <p className="text-xs text-slate-400 leading-relaxed">
+                Feel free to check out my latest code repositories or connect on LinkedIn for career opportunities.
+              </p>
+
+              <div className="grid grid-cols-2 gap-3 pt-2">
+                <a
+                  href="https://github.com/vikash893"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 flex items-center gap-3 text-xs font-semibold text-slate-200 hover:text-white transition-all group"
+                >
+                  <Github size={18} className="text-indigo-400 group-hover:scale-110 transition-transform" />
+                  <span>GitHub Profile</span>
+                </a>
+
+                <a
+                  href="https://linkedin.com/in/vikash-bhardwaj"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/80 flex items-center gap-3 text-xs font-semibold text-slate-200 hover:text-white transition-all group"
+                >
+                  <Linkedin size={18} className="text-blue-400 group-hover:scale-110 transition-transform" />
+                  <span>LinkedIn Profile</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Interactive Contact Form */}
+          <div className="lg:col-span-7">
+            <div className="glass-card rounded-3xl p-6 sm:p-10 border border-slate-800 shadow-2xl relative overflow-hidden">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="p-2 rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
+                  <MessageSquare size={20} />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-white">Send a Message</h3>
+                  <p className="text-xs text-slate-400">Direct message directly to Vikash</p>
+                </div>
+              </div>
+
+              {submitted ? (
+                <div className="p-8 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 text-center space-y-3 animate-fadeIn">
+                  <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
+                    <Check size={24} />
+                  </div>
+                  <h4 className="text-lg font-bold text-white">Message Sent Successfully!</h4>
+                  <p className="text-xs sm:text-sm text-slate-300">
+                    Thank you for reaching out. I will get back to you as soon as possible.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-mono font-medium text-slate-300">
+                        Your Name <span className="text-indigo-400">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        name="name"
+                        required
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="John Doe"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700/80 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-mono font-medium text-slate-300">
+                        Your Email <span className="text-indigo-400">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        name="email"
+                        required
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="john@example.com"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700/80 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-mono font-medium text-slate-300">
+                      Subject / Topic
+                    </label>
+                    <input
+                      type="text"
+                      name="subject"
+                      value={formData.subject}
+                      onChange={handleChange}
+                      placeholder="Data Analytics / ML Project / Collaboration"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700/80 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-mono font-medium text-slate-300">
+                      Message <span className="text-indigo-400">*</span>
+                    </label>
+                    <textarea
+                      name="message"
+                      rows={5}
+                      required
+                      value={formData.message}
+                      onChange={handleChange}
+                      placeholder="Hi Vikash, I came across your portfolio and would like to discuss..."
+                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700/80 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm text-white placeholder-slate-500 outline-none transition-all resize-none"
+                    ></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white font-semibold text-sm shadow-xl shadow-indigo-600/20 hover:shadow-indigo-600/40 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5"
+                  >
+                    <Send size={16} />
+                    <span>Send Message</span>
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  );
 };
 
 export default Contact;
