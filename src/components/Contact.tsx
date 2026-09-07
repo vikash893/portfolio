@@ -10,7 +10,9 @@ import {
   Check,
   Sparkles,
   MessageSquare,
-  ArrowUpRight
+  ArrowUpRight,
+  Loader2,
+  AlertCircle
 } from 'lucide-react';
 
 const Contact: React.FC = () => {
@@ -22,7 +24,8 @@ const Contact: React.FC = () => {
   });
 
   const [copiedField, setCopiedField] = useState<string | null>(null);
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [responseMsg, setResponseMsg] = useState<string>('');
 
   const copyToClipboard = (text: string, field: string) => {
     navigator.clipboard.writeText(text);
@@ -30,16 +33,39 @@ const Contact: React.FC = () => {
     setTimeout(() => setCopiedField(null), 2500);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
-    
-    // Simulate submission
-    setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 4000);
+
+    setStatus('loading');
+    setResponseMsg('');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setStatus('success');
+        setResponseMsg(data.message || 'Thank you! Your message has been sent directly to Vikash.');
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } else {
+        setStatus('error');
+        setResponseMsg(data.error || 'Unable to deliver message right now. Please try emailing directly.');
+      }
+    } catch (err: any) {
+      // Fallback if backend server is not running
+      setStatus('error');
+      setResponseMsg(
+        'Flask backend is offline or unreachable. Please reach out directly to vikashbhardwaj430@gmail.com!'
+      );
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -194,22 +220,35 @@ const Contact: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-white">Send a Message</h3>
-                  <p className="text-xs text-slate-400">Direct message directly to Vikash</p>
+                  <p className="text-xs text-slate-400">Direct notification sent to Vikash's inbox via Python Flask</p>
                 </div>
               </div>
 
-              {submitted ? (
+              {status === 'success' ? (
                 <div className="p-8 rounded-2xl bg-emerald-950/40 border border-emerald-500/40 text-center space-y-3 animate-fadeIn">
                   <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
                     <Check size={24} />
                   </div>
-                  <h4 className="text-lg font-bold text-white">Message Sent Successfully!</h4>
+                  <h4 className="text-lg font-bold text-white">Message Delivered!</h4>
                   <p className="text-xs sm:text-sm text-slate-300">
-                    Thank you for reaching out. I will get back to you as soon as possible.
+                    {responseMsg}
                   </p>
+                  <button
+                    onClick={() => setStatus('idle')}
+                    className="mt-4 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white transition-all"
+                  >
+                    Send Another Message
+                  </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
+                  {status === 'error' && (
+                    <div className="p-4 rounded-xl bg-red-950/40 border border-red-500/30 flex items-center gap-3 text-xs text-red-200">
+                      <AlertCircle size={18} className="text-red-400 shrink-0" />
+                      <span>{responseMsg}</span>
+                    </div>
+                  )}
+
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <label className="text-xs font-mono font-medium text-slate-300">
@@ -219,10 +258,11 @@ const Contact: React.FC = () => {
                         type="text"
                         name="name"
                         required
+                        disabled={status === 'loading'}
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="John Doe"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700/80 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700/80 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm text-white placeholder-slate-500 outline-none transition-all disabled:opacity-50"
                       />
                     </div>
 
@@ -234,10 +274,11 @@ const Contact: React.FC = () => {
                         type="email"
                         name="email"
                         required
+                        disabled={status === 'loading'}
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="john@example.com"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700/80 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700/80 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm text-white placeholder-slate-500 outline-none transition-all disabled:opacity-50"
                       />
                     </div>
                   </div>
@@ -249,10 +290,11 @@ const Contact: React.FC = () => {
                     <input
                       type="text"
                       name="subject"
+                      disabled={status === 'loading'}
                       value={formData.subject}
                       onChange={handleChange}
                       placeholder="Data Analytics / ML Project / Collaboration"
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700/80 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm text-white placeholder-slate-500 outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700/80 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm text-white placeholder-slate-500 outline-none transition-all disabled:opacity-50"
                     />
                   </div>
 
@@ -264,19 +306,30 @@ const Contact: React.FC = () => {
                       name="message"
                       rows={5}
                       required
+                      disabled={status === 'loading'}
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Hi Vikash, I came across your portfolio and would like to discuss..."
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700/80 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm text-white placeholder-slate-500 outline-none transition-all resize-none"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700/80 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm text-white placeholder-slate-500 outline-none transition-all resize-none disabled:opacity-50"
                     ></textarea>
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white font-semibold text-sm shadow-xl shadow-indigo-600/20 hover:shadow-indigo-600/40 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5"
+                    disabled={status === 'loading'}
+                    className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 text-white font-semibold text-sm shadow-xl shadow-indigo-600/20 hover:shadow-indigo-600/40 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5 disabled:opacity-75 disabled:cursor-not-allowed"
                   >
-                    <Send size={16} />
-                    <span>Send Message</span>
+                    {status === 'loading' ? (
+                      <>
+                        <Loader2 size={16} className="animate-spin" />
+                        <span>Sending Message...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send size={16} />
+                        <span>Send Message (Flask API)</span>
+                      </>
+                    )}
                   </button>
                 </form>
               )}
