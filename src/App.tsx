@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -22,7 +22,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-indigo-500 selection:text-white font-sans">
+    <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-[#050505] font-sans overflow-x-hidden">
       <Header onOpenResume={openResumeModal} />
       <main>
         <Hero onOpenResume={openResumeModal} />

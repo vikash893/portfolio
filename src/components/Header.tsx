@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, FileText, ArrowRight, Sparkles } from 'lucide-react';
+import { Menu, X, FileText } from 'lucide-react';
 
 interface HeaderProps {
   onOpenResume?: () => void;
@@ -9,17 +9,24 @@ const Header: React.FC<HeaderProps> = ({ onOpenResume }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
+      const y = window.scrollY;
+      setIsScrolled(y > 24);
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight > 0) {
+        setScrollProgress(Math.min(100, Math.max(0, (y / docHeight) * 100)));
+      }
 
       const sections = ['home', 'about', 'experience', 'projects', 'skills', 'education', 'resume', 'contact'];
       const current = sections.find((section) => {
         const el = document.getElementById(section);
         if (el) {
           const rect = el.getBoundingClientRect();
-          return rect.top <= 150 && rect.bottom >= 150;
+          return rect.top <= 160 && rect.bottom >= 160;
         }
         return false;
       });
@@ -28,7 +35,8 @@ const Header: React.FC<HeaderProps> = ({ onOpenResume }) => {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -52,45 +60,61 @@ const Header: React.FC<HeaderProps> = ({ onOpenResume }) => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80 shadow-2xl py-3'
-          : 'bg-transparent py-5'
+        isScrolled ? 'py-2.5' : 'py-4'
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center">
-          {/* Logo / Brand */}
+        <div
+          className={`relative rounded-2xl px-4 sm:px-5 py-2.5 flex justify-between items-center transition-all duration-300 ${
+            isScrolled
+              ? 'bg-[#050505]/95 backdrop-blur-xl border border-white/15 shadow-[0_18px_45px_rgba(0,0,0,0.65)]'
+              : 'bg-[#050505]/85 backdrop-blur-md border border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.4)]'
+          }`}
+        >
+          {/* Minimal monochrome scroll progress hairline */}
+          <div className="absolute bottom-0 left-4 right-4 h-[1.5px] bg-white/10 rounded-full overflow-hidden pointer-events-none">
+            <div
+              className="h-full bg-gradient-to-r from-white/50 via-white to-emerald-400 transition-all duration-150"
+              style={{ width: `${scrollProgress}%` }}
+            />
+          </div>
+
+          {/* Monochrome 3D Logo / Brand */}
           <button
             onClick={() => scrollToSection('home')}
-            className="flex items-center space-x-2.5 group focus:outline-none"
+            className="flex items-center space-x-3 group focus:outline-none perspective-1000"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-emerald-400 p-[1.5px] shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform duration-200">
-              <div className="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
-                <span className="font-extrabold text-lg text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-emerald-400">
+            <div
+              className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-white via-neutral-300 to-neutral-600 p-[1px] shadow-[0_6px_18px_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform duration-300"
+              style={{ transform: 'perspective(400px) rotateY(-8deg)' }}
+            >
+              <div className="w-full h-full bg-[#050505] rounded-[11px] flex items-center justify-center">
+                <span className="font-display font-extrabold text-lg text-white">
                   V
                 </span>
               </div>
+              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-[#050505]" />
             </div>
             <div className="text-left">
-              <span className="font-bold text-lg tracking-tight text-white group-hover:text-indigo-400 transition-colors">
+              <span className="font-display font-bold text-lg tracking-tight text-white group-hover:text-white/80 transition-colors">
                 VIKASH
               </span>
-              <span className="hidden sm:block text-[11px] text-slate-400 font-mono tracking-wider">
-                AI/ML & Data
+              <span className="hidden sm:block text-[10px] text-white/50 font-mono tracking-widest uppercase">
+                AI/ML &amp; Data
               </span>
             </div>
           </button>
 
-          {/* Desktop Navigation Links */}
-          <div className="hidden md:flex items-center space-x-1 lg:space-x-2 bg-slate-900/60 p-1.5 rounded-full border border-slate-800/80 backdrop-blur-sm">
+          {/* Desktop Navigation Pills */}
+          <div className="hidden md:flex items-center space-x-1 bg-white/[0.04] p-1 rounded-xl border border-white/10">
             {navLinks.map((item) => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${
+                className={`px-3.5 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all duration-200 ${
                   activeSection === item.id
-                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30 font-semibold'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800/60'
+                    ? 'bg-white text-[#050505] shadow-[0_4px_14px_rgba(255,255,255,0.2)] font-bold'
+                    : 'text-white/70 hover:text-white hover:bg-white/10'
                 }`}
               >
                 {item.label}
@@ -98,7 +122,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenResume }) => {
             ))}
           </div>
 
-          {/* Quick Resume CTA & Action */}
+          {/* Pure White Primary Resume CTA */}
           <div className="hidden sm:flex items-center space-x-3">
             <button
               onClick={() => {
@@ -108,52 +132,50 @@ const Header: React.FC<HeaderProps> = ({ onOpenResume }) => {
                   scrollToSection('resume');
                 }
               }}
-              className="relative inline-flex items-center justify-center p-0.5 overflow-hidden text-sm font-medium rounded-xl group bg-gradient-to-br from-indigo-500 to-emerald-500 group-hover:from-indigo-500 group-hover:to-emerald-500 text-white shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/40 transition-all duration-300 transform hover:-translate-y-0.5"
+              className="px-4 py-2 rounded-xl bg-white hover:bg-neutral-200 text-[#050505] font-bold text-xs lg:text-sm shadow-[0_6px_20px_rgba(255,255,255,0.14)] transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-2"
             >
-              <span className="relative px-4 py-2 transition-all ease-in duration-75 bg-slate-950 rounded-[10px] group-hover:bg-opacity-0 flex items-center gap-1.5 font-semibold">
-                <FileText size={15} className="text-emerald-400 group-hover:text-white transition-colors" />
-                Resume
-              </span>
+              <FileText size={14} className="text-emerald-600" />
+              <span>Resume</span>
             </button>
           </div>
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white focus:outline-none"
+            className="md:hidden p-2 rounded-xl bg-white/10 border border-white/15 text-white hover:border-white/40 focus:outline-none"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle navigation menu"
           >
-            {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
 
         {/* Mobile Menu Dropdown */}
         {isMenuOpen && (
-          <div className="md:hidden mt-3 p-4 rounded-2xl bg-slate-900/95 border border-slate-800 shadow-2xl backdrop-blur-xl animate-fadeIn">
-            <div className="flex flex-col space-y-2">
+          <div className="md:hidden mt-2.5 p-4 rounded-2xl bg-[#050505]/95 border border-white/15 shadow-2xl backdrop-blur-xl animate-fadeIn">
+            <div className="flex flex-col space-y-1.5">
               {navLinks.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
                   className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                     activeSection === item.id
-                      ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30'
-                      : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                      ? 'bg-white text-[#050505] font-bold'
+                      : 'text-white/75 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   {item.label}
                 </button>
               ))}
-              <div className="pt-3 border-t border-slate-800 flex gap-2">
+              <div className="pt-3 mt-1 border-t border-white/10">
                 <button
                   onClick={() => {
                     setIsMenuOpen(false);
                     if (onOpenResume) onOpenResume();
                     else scrollToSection('resume');
                   }}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-600 text-white font-semibold text-sm shadow-md"
+                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white hover:bg-neutral-200 text-[#050505] font-bold text-sm shadow-md transition-colors"
                 >
-                  <FileText size={16} />
+                  <FileText size={15} className="text-emerald-600" />
                   View Resume
                 </button>
               </div>

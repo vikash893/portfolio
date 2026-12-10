@@ -6,56 +6,124 @@
   html {
     scroll-behavior: smooth;
   }
-  
+
   body {
-    background-color: #030712;
-    color: #f3f4f6;
+    background-color: #050505;
+    color: #ffffff;
     overflow-x: hidden;
   }
 
-  /* Custom scrollbar */
+  /* Minimal monochrome scrollbar with subtle emerald hover */
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #0b0f19;
+    background: #050505;
   }
   ::-webkit-scrollbar-thumb {
-    background: #374151;
-    border-radius: 4px;
+    background: #27272a;
+    border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #4f46e5;
+    background: #10b981;
   }
 }
 
 @layer utilities {
-  .glass-card {
-    background: rgba(17, 24, 39, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+  /* 3D Spatial Helpers */
+  .perspective-1000 {
+    perspective: 1000px;
   }
-  
-  .glass-card-hover {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  .perspective-1400 {
+    perspective: 1400px;
   }
-  .glass-card-hover:hover {
-    border-color: rgba(99, 102, 241, 0.4);
-    box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.2);
-    transform: translateY(-4px);
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
   }
 
-  .glow-mesh {
-    background-image: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
-                      radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.12) 0px, transparent 50%),
-                      radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.15) 0px, transparent 50%);
+  /* Depth layers inside 3D cards */
+  .z-depth-10 {
+    transform: translateZ(10px);
+  }
+  .z-depth-20 {
+    transform: translateZ(20px);
+  }
+  .z-depth-30 {
+    transform: translateZ(30px);
+  }
+  .z-depth-45 {
+    transform: translateZ(45px);
   }
 
-  .bg-grid-pattern {
-    background-size: 32px 32px;
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  /* Pure Obsidian Black Architectural Card */
+  .obsidian-card {
+    background: linear-gradient(155deg, #0d0d0d 0%, #050505 100%);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 24px 55px -18px rgba(0, 0, 0, 0.85),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Crisp Pure White Editorial Card */
+  .ivory-card {
+    background: linear-gradient(160deg, #ffffff 0%, #fafafa 100%);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow:
+      0 22px 48px -20px rgba(0, 0, 0, 0.14),
+      0 2px 6px -1px rgba(0, 0, 0, 0.05),
+      inset 0 1px 0 0 #ffffff;
+  }
+
+  /* Neutral Studio Spotlight Mesh on Dark Sections */
+  .emerald-mesh-dark {
+    background-image:
+      radial-gradient(at 20% 15%, rgba(255, 255, 255, 0.06) 0px, transparent 50%),
+      radial-gradient(at 80% 10%, rgba(16, 185, 129, 0.05) 0px, transparent 42%),
+      radial-gradient(at 50% 95%, rgba(255, 255, 255, 0.04) 0px, transparent 55%);
+  }
+
+  /* Subtle Architectural Grid on Light Sections */
+  .bg-grid-light {
+    background-size: 44px 44px;
+    background-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  }
+
+  /* Subtle Architectural Grid on Dark Sections */
+  .bg-grid-dark {
+    background-size: 44px 44px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  }
+
+  /* 3D Perspective Floor Grid (Clean White Architectural Wireframe) */
+  .grid-floor-3d {
+    background-size: 52px 52px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    transform: perspective(640px) rotateX(68deg);
+    transform-origin: center bottom;
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent 85%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent 85%);
   }
 }
 
+/* Reduced-motion safeguard */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-3d,
+  .animate-spin-slow,
+  .animate-cube-spin,
+  .animate-bounce,
+  .animate-ping {
+    animation: none !important;
+  }
+}
