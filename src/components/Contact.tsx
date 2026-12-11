@@ -3,31 +3,20 @@ import {
   Mail,
   Phone,
   MapPin,
-  Send,
   Github,
   Linkedin,
+  Globe,
   Copy,
   Check,
-  Sparkles,
-  MessageSquare,
   ArrowUpRight,
-  Loader2,
-  AlertCircle,
+  Sparkles,
 } from 'lucide-react';
-import Tilt3DCard from './3d/Tilt3DCard';
+import SectionHeader from './ui/SectionHeader';
+import MagneticButton from './ui/MagneticButton';
 import Reveal3D from './3d/Reveal3D';
 
 const Contact: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-  });
-
   const [copiedField, setCopiedField] = useState<string | null>(null);
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-  const [responseMsg, setResponseMsg] = useState<string>('');
 
   const copyToClipboard = (text: string, field: string) => {
     navigator.clipboard.writeText(text);
@@ -35,333 +24,220 @@ const Contact: React.FC = () => {
     setTimeout(() => setCopiedField(null), 2500);
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-
-    setStatus('loading');
-    setResponseMsg('');
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        setStatus('success');
-        setResponseMsg(
-          data.message || 'Thank you! Your message has been sent directly to Vikash.'
-        );
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      } else {
-        setStatus('error');
-        setResponseMsg(
-          data.error || 'Unable to deliver message right now. Please try emailing directly.'
-        );
-      }
-    } catch {
-      setStatus('error');
-      setResponseMsg(
-        'Flask backend is offline or unreachable. Please reach out directly to vikashbhardwaj430@gmail.com!'
-      );
-    }
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const contactCards = [
+  const contactItems = [
     {
       icon: Mail,
-      title: 'Email Address',
+      title: 'Email',
       value: 'vikashbhardwaj430@gmail.com',
-      actionText: 'Copy Email',
       actionUrl: 'mailto:vikashbhardwaj430@gmail.com',
       id: 'email',
+      copyable: true,
     },
     {
       icon: Phone,
-      title: 'Phone Number',
+      title: 'Phone',
       value: '+91 7015283332',
-      actionText: 'Copy Phone',
       actionUrl: 'tel:+917015283332',
       id: 'phone',
+      copyable: true,
     },
     {
       icon: MapPin,
       title: 'Location',
       value: 'Palwal, Haryana, India',
-      actionText: 'View Location',
       actionUrl: 'https://maps.google.com/?q=Palwal,Haryana,India',
       id: 'location',
+      copyable: false,
+    },
+  ];
+
+  const socialProfiles = [
+    {
+      icon: Linkedin,
+      label: 'LinkedIn',
+      handle: 'linkedin.com/in/vikash-bhardwaj',
+      url: 'https://www.linkedin.com/in/vikash-bhardwaj/',
+      accent: 'text-[#477BFF]',
+    },
+    {
+      icon: Github,
+      label: 'GitHub',
+      handle: 'github.com/vikash893',
+      url: 'https://github.com/vikash893/',
+      accent: 'text-[#F4F7FF]',
+    },
+    {
+      icon: Globe,
+      label: 'Portfolio',
+      handle: 'myportfolio2403.netlify.app',
+      url: 'https://myportfolio2403.netlify.app/',
+      accent: 'text-[#56D9FF]',
     },
   ];
 
   return (
     <section
       id="contact"
-      className="py-24 relative bg-white text-[#050505] bg-grid-light border-t border-black/10 overflow-hidden"
+      className="py-24 sm:py-32 relative border-t border-white/[0.06] overflow-hidden"
     >
+      {/* Soft ambient glow behind final CTA */}
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full blur-[140px] pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(71,123,255,0.18) 0%, rgba(32,217,160,0.10) 55%, transparent 80%)',
+        }}
+      />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <Reveal3D>
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#050505] text-white text-xs font-mono font-semibold mb-3 shadow-md">
-              <Sparkles size={12} className="text-emerald-400" />
-              <span>LET&apos;S CONNECT</span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#050505] tracking-tight">
-              Get in{' '}
-              <span className="underline decoration-emerald-500 decoration-[3px] underline-offset-8">
-                Touch
-              </span>
-            </h2>
-            <p className="mt-5 text-base sm:text-lg text-black/60">
-              Have a project in mind, an opportunity, or just want to chat about AI/ML &amp; Data Analytics?
-            </p>
-          </div>
-        </Reveal3D>
+        <SectionHeader
+          index="08"
+          eyebrow="GET IN TOUCH"
+          title="Have an idea? Let's build something"
+          highlight="extraordinary."
+          handwrittenNote="my inbox is always open."
+          subtitle="Open to full-stack engineering, AI/ML roles, data analytics opportunities, and impactful software collaborations."
+        />
 
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12">
-          {/* Left Column: Direct Contact Info & Socials */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="space-y-4">
-              {contactCards.map((card, idx) => {
-                const Icon = card.icon;
-                const isCopied = copiedField === card.id;
-
-                return (
-                  <Reveal3D key={card.title} delay={idx * 70}>
-                    <Tilt3DCard
-                      maxTilt={7}
-                      scale={1.018}
-                      glareTone="dark"
-                      className="ivory-card rounded-2xl p-5 border border-black/15 hover:border-black/35 transition-colors flex items-center justify-between group"
-                    >
-                      <div className="flex items-center gap-4 z-depth-20 min-w-0">
-                        <div className="w-12 h-12 rounded-xl bg-[#050505] text-white flex items-center justify-center shrink-0 shadow-md">
-                          <Icon size={20} />
-                        </div>
-                        <div className="min-w-0">
-                          <span className="text-xs text-black/50 font-mono block">
-                            {card.title}
-                          </span>
-                          <a
-                            href={card.actionUrl}
-                            className="text-sm sm:text-base font-bold text-[#050505] hover:underline truncate block"
-                          >
-                            {card.value}
-                          </a>
-                        </div>
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Left Column: Direct Channels */}
+          <div className="lg:col-span-5 space-y-4 flex flex-col justify-between">
+            {contactItems.map((item, idx) => {
+              const Icon = item.icon;
+              const isCopied = copiedField === item.id;
+              return (
+                <Reveal3D key={item.id} delay={idx * 65}>
+                  <div className="studio-solid-card p-5 sm:p-6 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-4 min-w-0">
+                      <div className="w-11 h-11 rounded-xl bg-[#477BFF]/10 border border-[#477BFF]/25 flex items-center justify-center shrink-0">
+                        <Icon size={18} className="text-[#56D9FF]" />
                       </div>
-
-                      {card.id !== 'location' ? (
-                        <button
-                          onClick={() => copyToClipboard(card.value, card.id)}
-                          className="p-2.5 rounded-xl bg-neutral-100 border border-black/10 text-[#050505] hover:bg-[#050505] hover:text-white transition-all shrink-0 z-depth-20"
-                          title={`Copy ${card.title}`}
-                        >
-                          {isCopied ? (
-                            <Check size={16} className="text-emerald-500" />
-                          ) : (
-                            <Copy size={16} />
-                          )}
-                        </button>
-                      ) : (
+                      <div className="min-w-0">
+                        <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#667085] block">
+                          {item.title}
+                        </span>
                         <a
-                          href={card.actionUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="p-2.5 rounded-xl bg-neutral-100 border border-black/10 text-[#050505] hover:bg-[#050505] hover:text-white transition-all shrink-0 z-depth-20"
+                          href={item.actionUrl}
+                          target={item.id === 'location' ? '_blank' : undefined}
+                          rel={item.id === 'location' ? 'noopener noreferrer' : undefined}
+                          className="text-sm sm:text-base font-medium text-[#F4F7FF] hover:text-[#56D9FF] transition-colors truncate block mt-0.5"
                         >
-                          <ArrowUpRight size={16} />
+                          {item.value}
                         </a>
-                      )}
-                    </Tilt3DCard>
-                  </Reveal3D>
-                );
-              })}
-            </div>
+                      </div>
+                    </div>
 
-            {/* Social Connection Cards */}
-            <Reveal3D delay={230}>
-              <Tilt3DCard
-                maxTilt={6}
-                scale={1.015}
-                glareTone="dark"
-                className="ivory-card rounded-3xl p-6 border border-black/15 space-y-4"
-              >
-                <h4 className="text-base font-bold text-[#050505] z-depth-20">
-                  Connect Across Platforms
-                </h4>
-                <p className="text-xs text-black/60 leading-relaxed z-depth-10">
-                  Feel free to check out my latest code repositories or connect on LinkedIn for career opportunities.
-                </p>
-
-                <div className="grid grid-cols-2 gap-3 pt-2 z-depth-20">
-                  <a
-                    href="https://github.com/vikash893"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-[#050505] hover:bg-neutral-800 text-white flex items-center gap-2.5 text-xs font-bold transition-all group shadow-md"
-                  >
-                    <Github size={17} className="group-hover:scale-110 transition-transform" />
-                    <span>GitHub Profile</span>
-                  </a>
-
-                  <a
-                    href="https://linkedin.com/in/vikash-bhardwaj"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-xl bg-neutral-100 hover:bg-[#050505] border border-black/15 text-[#050505] hover:text-white flex items-center gap-2.5 text-xs font-bold transition-all group"
-                  >
-                    <Linkedin size={17} className="group-hover:scale-110 transition-transform" />
-                    <span>LinkedIn Profile</span>
-                  </a>
-                </div>
-              </Tilt3DCard>
-            </Reveal3D>
+                    {item.copyable ? (
+                      <button
+                        type="button"
+                        onClick={() => copyToClipboard(item.value, item.id)}
+                        className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-[#A1AABC] hover:text-[#F4F7FF] hover:border-[#477BFF]/50 transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#477BFF]"
+                        aria-label={`Copy ${item.title}`}
+                        title={`Copy ${item.title}`}
+                      >
+                        {isCopied ? (
+                          <Check size={16} className="text-[#20D9A0]" />
+                        ) : (
+                          <Copy size={16} />
+                        )}
+                      </button>
+                    ) : (
+                      <a
+                        href={item.actionUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-[#A1AABC] hover:text-[#F4F7FF] hover:border-[#477BFF]/50 transition-colors shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#477BFF]"
+                        aria-label="Open location on map"
+                      >
+                        <ArrowUpRight size={16} />
+                      </a>
+                    )}
+                  </div>
+                </Reveal3D>
+              );
+            })}
           </div>
 
-          {/* Right Column: Obsidian Black 3D Interactive Contact Form */}
+          {/* Right Column: Glass Collaboration Spotlight & Direct Links */}
           <div className="lg:col-span-7">
-            <Reveal3D direction="right" delay={100}>
-              <Tilt3DCard
-                maxTilt={3.5}
-                scale={1.006}
-                glareTone="white"
-                className="obsidian-card rounded-3xl p-6 sm:p-10 text-white border border-black shadow-[0_28px_70px_-16px_rgba(0,0,0,0.45)] relative overflow-hidden"
-              >
-                <div className="flex items-center gap-3 mb-6 z-depth-20">
-                  <div className="p-2.5 rounded-xl bg-white text-[#050505] shadow-md">
-                    <MessageSquare size={20} />
+            <Reveal3D direction="right" delay={90} className="h-full">
+              <div className="glass-panel rounded-[24px] p-6 sm:p-9 h-full flex flex-col justify-between gap-7 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.85)]">
+                <div className="space-y-4">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#20D9A0]/10 border border-[#20D9A0]/25 text-[11px] font-mono text-[#20D9A0]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#20D9A0]" />
+                    <span>Direct Communication</span>
                   </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-white">Send a Message</h3>
-                    <p className="text-xs text-white/60">
-                      Direct notification sent to Vikash&apos;s inbox via Python Flask
-                    </p>
-                  </div>
+
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#F4F7FF]">
+                    Let&apos;s connect directly.
+                  </h3>
+                  <p className="text-[15px] text-[#A1AABC] leading-[1.7] max-w-xl">
+                    Whether you&apos;re hiring for Data Analytics, AI/ML, or Full-Stack
+                    Development — or want to collaborate on scalable products — reach out directly
+                    via email or connect on LinkedIn and GitHub.
+                  </p>
                 </div>
 
-                {status === 'success' ? (
-                  <div className="p-8 rounded-2xl bg-white/5 border border-white/20 text-center space-y-3 animate-fadeIn z-depth-20">
-                    <div className="w-12 h-12 rounded-full bg-white text-[#050505] flex items-center justify-center mx-auto">
-                      <Check size={24} className="text-emerald-600" />
-                    </div>
-                    <h4 className="text-lg font-bold text-white">Message Delivered!</h4>
-                    <p className="text-xs sm:text-sm text-white/80">{responseMsg}</p>
-                    <button
-                      onClick={() => setStatus('idle')}
-                      className="mt-4 px-5 py-2.5 rounded-xl bg-white hover:bg-neutral-200 text-[#050505] text-xs font-bold transition-all"
-                    >
-                      Send Another Message
-                    </button>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-4 z-depth-20">
-                    {status === 'error' && (
-                      <div className="p-4 rounded-xl bg-white/10 border border-white/25 flex items-center gap-3 text-xs text-white">
-                        <AlertCircle size={18} className="text-emerald-400 shrink-0" />
-                        <span>{responseMsg}</span>
-                      </div>
-                    )}
+                {/* Social Profile Cards */}
+                <div className="grid sm:grid-cols-3 gap-3">
+                  {socialProfiles.map((profile) => {
+                    const Icon = profile.icon;
+                    return (
+                      <a
+                        key={profile.label}
+                        href={profile.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="p-4 rounded-2xl bg-[#080B12]/70 border border-white/10 hover:border-[#477BFF]/45 hover:bg-[#0D111B] transition-all group flex flex-col justify-between gap-3"
+                      >
+                        <div className="flex items-center justify-between">
+                          <Icon size={18} className={profile.accent} />
+                          <ArrowUpRight
+                            size={15}
+                            className="text-[#667085] group-hover:text-[#F4F7FF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                          />
+                        </div>
+                        <div>
+                          <span className="text-xs font-semibold text-[#F4F7FF] block">
+                            {profile.label}
+                          </span>
+                          <span className="text-[11px] font-mono text-[#667085] truncate block mt-0.5">
+                            {profile.handle}
+                          </span>
+                        </div>
+                      </a>
+                    );
+                  })}
+                </div>
 
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-mono font-semibold text-white/80">
-                          Your Name <span className="text-emerald-400">*</span>
-                        </label>
-                        <input
-                          type="text"
-                          name="name"
-                          required
-                          disabled={status === 'loading'}
-                          value={formData.name}
-                          onChange={handleChange}
-                          placeholder="John Doe"
-                          className="w-full px-4 py-3 rounded-xl bg-[#0e0e0e] border border-white/15 focus:border-white focus:ring-1 focus:ring-white text-sm text-white placeholder-white/30 outline-none transition-all disabled:opacity-50"
-                        />
-                      </div>
+                {/* Magnetic Primary Email CTA */}
+                <div className="pt-2 flex flex-wrap items-center gap-3.5">
+                  <MagneticButton
+                    as="a"
+                    href="mailto:vikashbhardwaj430@gmail.com?subject=Portfolio%20Inquiry"
+                    strength={0.18}
+                    className="btn-primary group"
+                  >
+                    <Mail size={16} />
+                    <span>Email Vikash Directly</span>
+                    <ArrowUpRight
+                      size={16}
+                      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </MagneticButton>
 
-                      <div className="space-y-1.5">
-                        <label className="text-xs font-mono font-semibold text-white/80">
-                          Your Email <span className="text-emerald-400">*</span>
-                        </label>
-                        <input
-                          type="email"
-                          name="email"
-                          required
-                          disabled={status === 'loading'}
-                          value={formData.email}
-                          onChange={handleChange}
-                          placeholder="john@example.com"
-                          className="w-full px-4 py-3 rounded-xl bg-[#0e0e0e] border border-white/15 focus:border-white focus:ring-1 focus:ring-white text-sm text-white placeholder-white/30 outline-none transition-all disabled:opacity-50"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-mono font-semibold text-white/80">
-                        Subject / Topic
-                      </label>
-                      <input
-                        type="text"
-                        name="subject"
-                        disabled={status === 'loading'}
-                        value={formData.subject}
-                        onChange={handleChange}
-                        placeholder="Data Analytics / ML Project / Collaboration"
-                        className="w-full px-4 py-3 rounded-xl bg-[#0e0e0e] border border-white/15 focus:border-white focus:ring-1 focus:ring-white text-sm text-white placeholder-white/30 outline-none transition-all disabled:opacity-50"
-                      />
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-mono font-semibold text-white/80">
-                        Message <span className="text-emerald-400">*</span>
-                      </label>
-                      <textarea
-                        name="message"
-                        rows={5}
-                        required
-                        disabled={status === 'loading'}
-                        value={formData.message}
-                        onChange={handleChange}
-                        placeholder="Hi Vikash, I came across your portfolio and would like to discuss..."
-                        className="w-full px-4 py-3 rounded-xl bg-[#0e0e0e] border border-white/15 focus:border-white focus:ring-1 focus:ring-white text-sm text-white placeholder-white/30 outline-none transition-all resize-none disabled:opacity-50"
-                      ></textarea>
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={status === 'loading'}
-                      className="w-full py-3.5 px-6 rounded-xl bg-white hover:bg-neutral-200 text-[#050505] font-extrabold text-sm shadow-[0_12px_30px_rgba(255,255,255,0.16)] transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5 disabled:opacity-75 disabled:cursor-not-allowed"
-                    >
-                      {status === 'loading' ? (
-                        <>
-                          <Loader2 size={16} className="animate-spin" />
-                          <span>Sending Message...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Send size={15} className="text-emerald-600" />
-                          <span>Send Message (Flask API)</span>
-                        </>
-                      )}
-                    </button>
-                  </form>
-                )}
-              </Tilt3DCard>
+                  <a
+                    href="https://www.linkedin.com/in/vikash-bhardwaj/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-secondary group"
+                  >
+                    <Sparkles size={15} className="text-[#56D9FF]" />
+                    <span>Message on LinkedIn</span>
+                  </a>
+                </div>
+              </div>
             </Reveal3D>
           </div>
         </div>

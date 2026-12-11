@@ -38,57 +38,49 @@ const Interests = () => {
   ];
 
   return (
-    <section className="py-20 bg-white text-[#050505]">
+    <section className="py-24 bg-[#080B12] text-[#F4F7FF] border-t border-white/[0.06]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="font-display text-4xl lg:text-5xl font-bold text-[#050505] mb-6">
-            Beyond <span className="underline decoration-emerald-500 decoration-[3px] underline-offset-8">Coding</span>
+          <h2 className="font-display text-4xl lg:text-5xl font-bold text-[#F4F7FF] mb-5">
+            Beyond <span className="text-[#477BFF]">Coding</span>
           </h2>
-          <p className="text-xl text-black/60 max-w-3xl mx-auto">
-            My interests and hobbies that inspire creativity and balance in my life
+          <p className="text-lg text-[#A1AABC] max-w-3xl mx-auto">
+            Interests and perspectives that inspire creativity and balance in engineering.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {interests.map(({ icon: Icon, title, description, image }) => (
             <Tilt3DCard
               key={title}
-              maxTilt={8}
-              scale={1.02}
-              glareTone="dark"
-              className="group ivory-card rounded-2xl overflow-hidden shadow-lg"
+              maxTilt={6}
+              scale={1.015}
+              glareTone="blue"
+              className="group studio-solid-card overflow-hidden"
             >
               <div className="relative h-48 overflow-hidden">
                 <img
                   src={image}
                   alt={title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/45 to-black/20 opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080B12] via-[#080B12]/55 to-transparent" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-16 h-16 bg-[#050505]/85 border border-white/25 backdrop-blur-sm rounded-full flex items-center justify-center">
-                    <Icon className="text-white" size={28} />
+                  <div className="w-14 h-14 bg-[#0D111B]/85 border border-white/15 backdrop-blur-md rounded-2xl flex items-center justify-center">
+                    <Icon className="text-[#56D9FF]" size={24} />
                   </div>
                 </div>
               </div>
 
               <div className="p-6">
-                <h3 className="text-xl font-bold text-[#050505] mb-3">{title}</h3>
-                <p className="text-black/65 text-sm leading-relaxed">{description}</p>
+                <h3 className="font-display text-lg font-semibold text-[#F4F7FF] mb-2">
+                  {title}
+                </h3>
+                <p className="text-[#A1AABC] text-sm leading-relaxed">{description}</p>
               </div>
             </Tilt3DCard>
           ))}
-        </div>
-
-        <div className="mt-16 text-center">
-          <div className="obsidian-card text-white rounded-2xl p-8 shadow-xl max-w-4xl mx-auto border border-black">
-            <h3 className="text-2xl font-bold text-white mb-4">Life Philosophy</h3>
-            <p className="text-lg text-white/75 leading-relaxed">
-              I believe that the best developers are well-rounded individuals who draw inspiration from diverse experiences.
-              Whether it&apos;s the strategic thinking from cricket, the aesthetic sense from photography, the rhythm from music,
-              or the problem-solving from technology - each interest contributes to my growth as both a developer and a person.
-            </p>
-          </div>
         </div>
       </div>
     </section>

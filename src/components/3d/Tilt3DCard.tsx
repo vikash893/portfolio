@@ -1,31 +1,39 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 
 interface Tilt3DCardProps {
   children: React.ReactNode;
   className?: string;
   maxTilt?: number;
   scale?: number;
-  glareTone?: 'emerald' | 'white' | 'dark';
+  glareTone?: 'emerald' | 'blue' | 'cyan' | 'white' | 'dark';
 }
 
 const Tilt3DCard: React.FC<Tilt3DCardProps> = ({
   children,
   className = '',
-  maxTilt = 8,
-  scale = 1.015,
-  glareTone = 'white',
+  maxTilt = 6,
+  scale = 1.012,
+  glareTone = 'blue',
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
+  const [canTilt, setCanTilt] = useState(false);
   const [transformStyle, setTransformStyle] = useState(
     'perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)'
   );
   const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
   const [isHovered, setIsHovered] = useState(false);
 
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const finePointer = window.matchMedia?.('(pointer: fine)').matches;
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    setCanTilt(Boolean(finePointer && !reducedMotion));
+  }, []);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!canTilt) return;
     const el = cardRef.current;
     if (!el) return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
     const rect = el.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -43,21 +51,32 @@ const Tilt3DCard: React.FC<Tilt3DCardProps> = ({
   };
 
   const handleMouseEnter = () => {
+    if (!canTilt) return;
     setIsHovered(true);
   };
 
   const handleMouseLeave = () => {
+    if (!canTilt) return;
     setIsHovered(false);
     setTransformStyle('perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)');
     setGlare((prev) => ({ ...prev, opacity: 0 }));
   };
 
-  const glareColor =
-    glareTone === 'dark'
-      ? 'rgba(0, 0, 0, 0.04)'
-      : glareTone === 'emerald'
-      ? 'rgba(255, 255, 255, 0.12)'
-      : 'rgba(255, 255, 255, 0.14)';
+  const glareColor = (() => {
+    switch (glareTone) {
+      case 'emerald':
+        return 'rgba(32, 217, 160, 0.11)';
+      case 'cyan':
+        return 'rgba(86, 217, 255, 0.11)';
+      case 'dark':
+        return 'rgba(0, 0, 0, 0.14)';
+      case 'white':
+        return 'rgba(244, 247, 255, 0.08)';
+      case 'blue':
+      default:
+        return 'rgba(71, 123, 255, 0.12)';
+    }
+  })();
 
   return (
     <div
@@ -66,22 +85,25 @@ const Tilt3DCard: React.FC<Tilt3DCardProps> = ({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       style={{
-        transform: transformStyle,
-        transformStyle: 'preserve-3d',
-        transition: isHovered
-          ? 'transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1)'
-          : 'transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)',
+        transform: canTilt ? transformStyle : undefined,
+        transformStyle: canTilt ? 'preserve-3d' : undefined,
+        transition: canTilt
+          ? isHovered
+            ? 'transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1)'
+            : 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)'
+          : undefined,
       }}
       className={`relative will-change-transform ${className}`}
     >
-      {/* Cursor-tracked 3D metallic sheen overlay */}
-      <div
-        className="pointer-events-none absolute inset-0 rounded-[inherit] z-20 transition-opacity duration-300"
-        style={{
-          opacity: glare.opacity,
-          background: `radial-gradient(420px circle at ${glare.x}% ${glare.y}%, ${glareColor}, transparent 60%)`,
-        }}
-      />
+      {canTilt && (
+        <div
+          className="pointer-events-none absolute inset-0 rounded-[inherit] z-20 transition-opacity duration-300"
+          style={{
+            opacity: glare.opacity,
+            background: `radial-gradient(420px circle at ${glare.x}% ${glare.y}%, ${glareColor}, transparent 60%)`,
+          }}
+        />
+      )}
       {children}
     </div>
   );

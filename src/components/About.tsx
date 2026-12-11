@@ -5,206 +5,230 @@ import {
   Code2,
   Cpu,
   GraduationCap,
+  MapPin,
+  Compass,
   Sparkles,
-  CheckCircle2,
 } from 'lucide-react';
+import SectionHeader from './ui/SectionHeader';
 import Tilt3DCard from './3d/Tilt3DCard';
 import Reveal3D from './3d/Reveal3D';
 
 const About: React.FC = () => {
-  const coreCompetencies = [
+  const metadataCards = [
+    {
+      icon: Sparkles,
+      label: 'Current Focus',
+      value: 'Full-Stack, AI / ML & Data',
+      accent: 'text-[#477BFF]',
+    },
+    {
+      icon: GraduationCap,
+      label: 'Education',
+      value: 'B.Tech CSE · GLA University',
+      accent: 'text-[#56D9FF]',
+    },
+    {
+      icon: MapPin,
+      label: 'Location',
+      value: 'Palwal, Haryana, India',
+      accent: 'text-[#20D9A0]',
+    },
+    {
+      icon: Compass,
+      label: 'Interests & Mentorship',
+      value: 'Cricket, Photography, Writing & Music',
+      accent: 'text-[#A1AABC]',
+    },
+  ];
+
+  const pillars = [
     {
       icon: BarChart3,
-      title: 'Data Analytics & Dashboards',
+      title: 'Data Analytics & BI',
       description:
-        'Transforming raw operational data into actionable business intelligence using Power BI, SQL queries, and statistical reporting.',
-      dark: false,
+        'Transforming raw operational datasets into interactive Power BI dashboards and SQL reports that cut downtime and boost visibility.',
     },
     {
       icon: Brain,
       title: 'AI, ML & NLP Models',
       description:
-        'Developing and training machine learning algorithms, deep learning models, and NLP text-classification pipelines with scikit-learn & TensorFlow.',
-      dark: true,
+        'Designing classification and NLP pipelines with scikit-learn, TensorFlow, TF-IDF vectorization, and feature engineering.',
     },
     {
       icon: Code2,
-      title: 'Full-Stack AI Applications',
+      title: 'Full-Stack & Live Systems',
       description:
-        'Building responsive end-to-end applications integrating React, Node.js, Flask, MongoDB, and Supabase with custom ML microservices.',
-      dark: true,
+        'Shipping scalable React, Node.js, Express, Flask & MongoDB products with WebRTC live classrooms, HLS streaming, and REST APIs.',
     },
     {
       icon: Cpu,
-      title: 'Data Structures & Automation',
+      title: 'Teaching & Mentorship',
       description:
-        'Strong problem-solving foundation in data structures, algorithms, and automated pipeline scripts in Python and modern TypeScript.',
-      dark: false,
+        'Serving as a mentor to 50+ students at UniSkill — guiding learners in programming, core technical skills, and career growth.',
     },
-  ];
-
-  const highlights = [
-    'Hands-on industry internship experience as Data Analyst Intern at Pooja Forge Ltd.',
-    'Engineered ML-driven apps like KindLift (ride-matching & sentiment analysis) and Spam Detection ML.',
-    'Proficient in Power BI, SQL, Python, scikit-learn, React, and Flask.',
-    'B.Tech in Computer Science Engineering at GLA University, Mathura (2024–2028).',
   ];
 
   return (
     <section
       id="about"
-      className="py-24 relative bg-white text-[#050505] bg-grid-light border-t border-black/10 overflow-hidden"
+      className="py-24 sm:py-28 relative border-t border-white/[0.06] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <Reveal3D>
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#050505] text-white text-xs font-mono font-semibold mb-3 shadow-md">
-              <Sparkles size={12} className="text-emerald-400" />
-              <span>DISCOVER MY JOURNEY</span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#050505] tracking-tight">
-              About{' '}
-              <span className="underline decoration-emerald-500 decoration-[3px] underline-offset-8">
-                Me
-              </span>
-            </h2>
-            <p className="mt-5 text-base sm:text-lg text-black/60">
-              Applying analytical rigor and machine learning engineering to solve real-world problems.
-            </p>
-          </div>
-        </Reveal3D>
+        <SectionHeader
+          index="01"
+          eyebrow="ABOUT ME"
+          title="A little"
+          highlight="about me."
+          handwrittenNote="building things that matter."
+        />
 
-        {/* 2-Column Content Grid */}
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Jet Black Bio Monolith on Pure White Canvas */}
-          <div className="lg:col-span-5 space-y-6">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-5">
             <Reveal3D direction="left">
-              <Tilt3DCard
-                maxTilt={6}
-                scale={1.015}
-                glareTone="white"
-                className="obsidian-card rounded-3xl p-6 sm:p-8 text-white shadow-[0_28px_60px_-15px_rgba(0,0,0,0.45)] border border-black relative overflow-hidden"
-              >
-                <div className="flex items-center gap-4 mb-6 z-depth-20">
-                  <div className="w-14 h-14 rounded-2xl bg-white text-[#050505] flex items-center justify-center shadow-lg">
-                    <GraduationCap size={26} />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-white">Vikash</h3>
-                    <p className="text-xs font-mono text-white/75 font-medium">
-                      Data Analyst &amp; AI/ML Engineer
-                    </p>
-                    <p className="text-xs text-white/50">GLA University, Mathura</p>
-                  </div>
-                </div>
+              <div className="relative max-w-md mx-auto lg:mx-0">
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-4 rounded-[32px] blur-2xl opacity-70 pointer-events-none"
+                  style={{
+                    background:
+                      'radial-gradient(circle at 30% 25%, rgba(71, 123, 255, 0.24), rgba(32, 217, 160, 0.12) 60%, transparent 80%)',
+                  }}
+                />
 
-                <div className="space-y-4 text-white/75 text-sm sm:text-base leading-relaxed z-depth-10">
-                  <p>
-                    I am a Computer Science undergraduate with hands-on experience across{' '}
-                    <strong className="text-white">
-                      Data Analytics, Machine Learning, Deep Learning
-                    </strong>
-                    , and <strong className="text-white">AI-driven application development</strong>.
-                  </p>
-                  <p>
-                    Through an industry internship, I honed my ability to build interactive{' '}
-                    <strong className="text-white">Power BI dashboards</strong> and execute
-                    complex <strong className="text-white">SQL queries</strong> to support
-                    data-driven decision making.
-                  </p>
-                  <p>
-                    I love creating end-to-end systems — from engineering ML/NLP models to
-                    designing modern web applications that empower users.
-                  </p>
-                </div>
+                <Tilt3DCard
+                  maxTilt={5}
+                  scale={1.01}
+                  glareTone="blue"
+                  className="relative rounded-[24px] p-3 bg-[#0D111B]/90 border border-white/10 shadow-[0_30px_70px_-24px_rgba(0,0,0,0.9)]"
+                >
+                  <div className="relative aspect-[4/4.4] rounded-[18px] overflow-hidden bg-[#111827] border border-white/10">
+                    <img
+                      src="/profile2.png"
+                      alt="Portrait of Vikash, Full-Stack Developer and AI/ML Engineer"
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top scale-[1.02] transition-transform duration-700 hover:scale-105"
+                    />
+                    <div
+                      className="absolute inset-0 pointer-events-none"
+                      style={{
+                        background:
+                          'linear-gradient(180deg, rgba(8,11,18,0.18) 0%, transparent 35%, rgba(8,11,18,0.78) 100%)',
+                      }}
+                    />
 
-                {/* Quick Info Grid */}
-                <div className="grid grid-cols-2 gap-3 mt-6 pt-6 border-t border-white/15 text-xs font-mono z-depth-20">
-                  <div>
-                    <span className="text-white/45 block">LOCATION</span>
-                    <span className="text-white font-semibold">Palwal, Haryana, India</span>
+                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-[#080B12]/75 backdrop-blur-xl border border-white/10">
+                      <div>
+                        <p className="font-display text-sm font-semibold text-[#F4F7FF]">
+                          Vikash Bhardwaj
+                        </p>
+                        <p className="text-[11px] font-mono text-[#A1AABC]">
+                          B.Tech CSE · GLA University
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#20D9A0]/10 border border-[#20D9A0]/30 text-[10px] font-mono text-[#20D9A0]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#20D9A0]" />
+                        2024–28
+                      </span>
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-white/45 block">EDUCATION</span>
-                    <span className="text-white font-semibold">B.Tech CSE (2024–28)</span>
-                  </div>
-                  <div>
-                    <span className="text-white/45 block">EMAIL</span>
-                    <span
-                      className="text-white font-semibold truncate block"
-                      title="vikashbhardwaj430@gmail.com"
-                    >
-                      vikashbhardwaj430@...
+
+                  <div className="px-2 pt-3 pb-1 flex items-center justify-between">
+                    <span className="font-hand text-2xl text-[#56D9FF]/90 -rotate-1 inline-block">
+                      always iterating &amp; shipping.
+                    </span>
+                    <span className="text-[11px] font-mono text-[#667085]">
+                      28.14° N, 77.33° E
                     </span>
                   </div>
-                  <div>
-                    <span className="text-white/45 block">FOCUS</span>
-                    <span className="text-white font-semibold inline-flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                      AI/ML &amp; Data Science
-                    </span>
-                  </div>
-                </div>
-              </Tilt3DCard>
+                </Tilt3DCard>
+              </div>
+            </Reveal3D>
+          </div>
+
+          <div className="lg:col-span-7 space-y-8">
+            <Reveal3D direction="right" delay={80}>
+              <div className="space-y-5 text-[15px] sm:text-[17px] text-[#A1AABC] leading-[1.75]">
+                <p>
+                  I&apos;m a Computer Science undergraduate at{' '}
+                  <span className="text-[#F4F7FF] font-medium">GLA University, Mathura</span>{' '}
+                  with hands-on experience in{' '}
+                  <span className="text-[#F4F7FF] font-medium">
+                    full-stack web development, Data Analytics, and AI/ML
+                  </span>
+                  . I specialize in building scalable products with React, Node.js, Express, and
+                  Flask backed by clean REST APIs and SQL/NoSQL data architectures.
+                </p>
+                <p>
+                  During my internship as a{' '}
+                  <span className="text-[#F4F7FF] font-medium">
+                    Data Analyst Intern at Pooja Forge Ltd.
+                  </span>
+                  , I built interactive Power BI dashboards and SQL workflows that improved
+                  stakeholder reporting efficiency by 30% and helped reduce production downtime by
+                  15%.
+                </p>
+                <p>
+                  I built{' '}
+                  <span className="text-[#56D9FF] font-medium">UniSkill</span> (serving 100+ real
+                  users with an in-house WebRTC/HLS live classroom) and{' '}
+                  <span className="text-[#56D9FF] font-medium">KindLift</span> (community
+                  ride-sharing with ML sentiment analysis), while mentoring 50+ students in
+                  programming and technical growth.
+                </p>
+              </div>
             </Reveal3D>
 
-            {/* Bullet Highlights */}
-            <div className="space-y-2.5">
-              {highlights.map((point, index) => (
-                <Reveal3D key={index} delay={index * 55}>
-                  <div className="flex items-start gap-3 p-3.5 rounded-xl bg-neutral-50 border border-black/10 hover:border-black/30 text-xs sm:text-sm text-[#050505] shadow-sm transition-colors">
-                    <CheckCircle2 size={16} className="text-emerald-600 shrink-0 mt-0.5" />
-                    <span className="font-medium">{point}</span>
-                  </div>
-                </Reveal3D>
-              ))}
+            <div className="grid sm:grid-cols-2 gap-4">
+              {metadataCards.map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <Reveal3D key={item.label} delay={120 + idx * 60}>
+                    <div className="studio-solid-card p-4 sm:p-5 flex items-start gap-3.5 h-full">
+                      <div className="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center shrink-0">
+                        <Icon size={18} className={item.accent} />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#667085] block">
+                          {item.label}
+                        </span>
+                        <p className="text-sm font-semibold text-[#F4F7FF] mt-1 leading-snug">
+                          {item.value}
+                        </p>
+                      </div>
+                    </div>
+                  </Reveal3D>
+                );
+              })}
             </div>
           </div>
+        </div>
 
-          {/* Right Column: 4 Monochrome 3D Core Pillar Cards */}
-          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5">
-            {coreCompetencies.map(({ icon: Icon, title, description, dark }, idx) => (
-              <Reveal3D key={title} delay={100 + idx * 70}>
+        <div className="mt-16 sm:mt-20 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {pillars.map((pillar, idx) => {
+            const Icon = pillar.icon;
+            return (
+              <Reveal3D key={pillar.title} delay={80 + idx * 65}>
                 <Tilt3DCard
-                  maxTilt={9}
-                  scale={1.02}
-                  glareTone={dark ? 'white' : 'dark'}
-                  className={`rounded-2xl p-6 h-full transition-colors group ${
-                    dark
-                      ? 'obsidian-card text-white border border-black shadow-[0_22px_45px_-15px_rgba(0,0,0,0.4)]'
-                      : 'ivory-card text-[#050505] hover:border-black/30'
-                  }`}
+                  maxTilt={5}
+                  scale={1.012}
+                  glareTone={idx % 2 === 0 ? 'blue' : 'emerald'}
+                  className="studio-solid-card p-6 h-full flex flex-col justify-between group"
                 >
                   <div className="z-depth-20">
-                    <div
-                      className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 shadow-md ${
-                        dark
-                          ? 'bg-white text-[#050505]'
-                          : 'bg-[#050505] text-white'
-                      }`}
-                    >
-                      <Icon size={22} />
+                    <div className="w-11 h-11 rounded-xl bg-[#477BFF]/10 border border-[#477BFF]/25 flex items-center justify-center mb-5 group-hover:border-[#56D9FF]/50 transition-colors">
+                      <Icon size={20} className="text-[#56D9FF]" />
                     </div>
-                    <h4
-                      className={`text-lg font-bold mb-2 transition-colors ${
-                        dark ? 'text-white' : 'text-[#050505]'
-                      }`}
-                    >
-                      {title}
-                    </h4>
-                    <p
-                      className={`text-xs sm:text-sm leading-relaxed ${
-                        dark ? 'text-white/70' : 'text-black/65'
-                      }`}
-                    >
-                      {description}
+                    <h3 className="font-display text-lg font-semibold text-[#F4F7FF] mb-2">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-sm text-[#A1AABC] leading-relaxed">
+                      {pillar.description}
                     </p>
                   </div>
                 </Tilt3DCard>
               </Reveal3D>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

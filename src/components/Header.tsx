@@ -1,37 +1,57 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, FileText } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Download, Eye } from 'lucide-react';
+import MagneticButton from './ui/MagneticButton';
 
 interface HeaderProps {
   onOpenResume?: () => void;
 }
 
+const navLinks = [
+  { label: 'Home', id: 'home' },
+  { label: 'About', id: 'about' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Contact', id: 'contact' },
+];
+
 const Header: React.FC<HeaderProps> = ({ onOpenResume }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
-      setIsScrolled(y > 24);
+      setIsScrolled(y > 32);
 
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight > 0) {
-        setScrollProgress(Math.min(100, Math.max(0, (y / docHeight) * 100)));
-      }
-
-      const sections = ['home', 'about', 'experience', 'projects', 'skills', 'education', 'resume', 'contact'];
-      const current = sections.find((section) => {
-        const el = document.getElementById(section);
+      // Map auxiliary sections (#education, #highlights, #resume) cleanly to nearest primary nav anchor
+      const trackedIds = [
+        'home',
+        'about',
+        'skills',
+        'projects',
+        'experience',
+        'education',
+        'highlights',
+        'resume',
+        'contact',
+      ];
+      const probeY = 180;
+      for (const id of trackedIds) {
+        const el = document.getElementById(id);
         if (el) {
           const rect = el.getBoundingClientRect();
-          return rect.top <= 160 && rect.bottom >= 160;
+          if (rect.top <= probeY && rect.bottom >= probeY) {
+            if (id === 'education' || id === 'highlights' || id === 'resume') {
+              setActiveSection('experience');
+            } else {
+              setActiveSection(id);
+            }
+            break;
+          }
         }
-        return false;
-      });
-      if (current) {
-        setActiveSection(current);
       }
     };
 
@@ -48,140 +68,175 @@ const Header: React.FC<HeaderProps> = ({ onOpenResume }) => {
     setIsMenuOpen(false);
   };
 
-  const navLinks = [
-    { label: 'About', id: 'about' },
-    { label: 'Experience', id: 'experience' },
-    { label: 'Projects', id: 'projects' },
-    { label: 'Skills', id: 'skills' },
-    { label: 'Education', id: 'education' },
-    { label: 'Contact', id: 'contact' },
-  ];
-
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'py-2.5' : 'py-4'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${
+        isScrolled ? 'pt-3 px-4 sm:px-6' : 'pt-5 px-4 sm:px-8'
       }`}
     >
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav
+        aria-label="Primary Navigation"
+        className={`mx-auto transition-all duration-500 ease-out ${
+          isScrolled ? 'max-w-5xl' : 'max-w-7xl'
+        }`}
+      >
         <div
-          className={`relative rounded-2xl px-4 sm:px-5 py-2.5 flex justify-between items-center transition-all duration-300 ${
+          className={`relative rounded-full transition-all duration-500 flex items-center justify-between border backdrop-blur-[20px] ${
             isScrolled
-              ? 'bg-[#050505]/95 backdrop-blur-xl border border-white/15 shadow-[0_18px_45px_rgba(0,0,0,0.65)]'
-              : 'bg-[#050505]/85 backdrop-blur-md border border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.4)]'
+              ? 'px-4 sm:px-5 py-2 bg-[#080B12]/80 border-white/15 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85),0_0_30px_-15px_rgba(71,123,255,0.22)]'
+              : 'px-4 sm:px-6 py-2.5 bg-white/[0.045] border-white/10 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.55)]'
           }`}
         >
-          {/* Minimal monochrome scroll progress hairline */}
-          <div className="absolute bottom-0 left-4 right-4 h-[1.5px] bg-white/10 rounded-full overflow-hidden pointer-events-none">
-            <div
-              className="h-full bg-gradient-to-r from-white/50 via-white to-emerald-400 transition-all duration-150"
-              style={{ width: `${scrollProgress}%` }}
-            />
-          </div>
-
-          {/* Monochrome 3D Logo / Brand */}
+          {/* Left: Personal Logo / Initials VB */}
           <button
+            type="button"
             onClick={() => scrollToSection('home')}
-            className="flex items-center space-x-3 group focus:outline-none perspective-1000"
+            className="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#477BFF] rounded-full pr-2"
+            aria-label="Vikash Bhardwaj — Go to top"
           >
-            <div
-              className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-white via-neutral-300 to-neutral-600 p-[1px] shadow-[0_6px_18px_rgba(0,0,0,0.5)] group-hover:scale-105 transition-transform duration-300"
-              style={{ transform: 'perspective(400px) rotateY(-8deg)' }}
-            >
-              <div className="w-full h-full bg-[#050505] rounded-[11px] flex items-center justify-center">
-                <span className="font-display font-extrabold text-lg text-white">
-                  V
-                </span>
-              </div>
-              <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-[#050505]" />
-            </div>
-            <div className="text-left">
-              <span className="font-display font-bold text-lg tracking-tight text-white group-hover:text-white/80 transition-colors">
-                VIKASH
-              </span>
-              <span className="hidden sm:block text-[10px] text-white/50 font-mono tracking-widest uppercase">
-                AI/ML &amp; Data
+            <div className="relative w-9 h-9 rounded-full bg-[#0D111B] border border-white/15 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] group-hover:border-[#477BFF]/60 transition-colors duration-300">
+              <span className="font-display font-bold text-sm tracking-tight text-[#F4F7FF]">
+                VB<span className="text-[#477BFF]">.</span>
               </span>
             </div>
+            <span className="hidden lg:inline-block font-display text-sm font-semibold tracking-tight text-[#F4F7FF]/90 group-hover:text-white transition-colors">
+              Vikash
+            </span>
           </button>
 
-          {/* Desktop Navigation Pills */}
-          <div className="hidden md:flex items-center space-x-1 bg-white/[0.04] p-1 rounded-xl border border-white/10">
-            {navLinks.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all duration-200 ${
-                  activeSection === item.id
-                    ? 'bg-white text-[#050505] shadow-[0_4px_14px_rgba(255,255,255,0.2)] font-bold'
-                    : 'text-white/70 hover:text-white hover:bg-white/10'
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Pure White Primary Resume CTA */}
-          <div className="hidden sm:flex items-center space-x-3">
-            <button
-              onClick={() => {
-                if (onOpenResume) {
-                  onOpenResume();
-                } else {
-                  scrollToSection('resume');
-                }
-              }}
-              className="px-4 py-2 rounded-xl bg-white hover:bg-neutral-200 text-[#050505] font-bold text-xs lg:text-sm shadow-[0_6px_20px_rgba(255,255,255,0.14)] transition-all duration-300 transform hover:-translate-y-0.5 flex items-center gap-2"
-            >
-              <FileText size={14} className="text-emerald-600" />
-              <span>Resume</span>
-            </button>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2 rounded-xl bg-white/10 border border-white/15 text-white hover:border-white/40 focus:outline-none"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle navigation menu"
-          >
-            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
-
-        {/* Mobile Menu Dropdown */}
-        {isMenuOpen && (
-          <div className="md:hidden mt-2.5 p-4 rounded-2xl bg-[#050505]/95 border border-white/15 shadow-2xl backdrop-blur-xl animate-fadeIn">
-            <div className="flex flex-col space-y-1.5">
-              {navLinks.map((item) => (
+          {/* Center: Capsule Navigation Links with Animated Active Underline */}
+          <div className="hidden md:flex items-center gap-1">
+            {navLinks.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
                 <button
                   key={item.id}
+                  type="button"
                   onClick={() => scrollToSection(item.id)}
-                  className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                    activeSection === item.id
-                      ? 'bg-white text-[#050505] font-bold'
-                      : 'text-white/75 hover:bg-white/10 hover:text-white'
+                  className={`relative px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-200 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#477BFF] ${
+                    isActive
+                      ? 'text-[#F4F7FF]'
+                      : 'text-[#A1AABC] hover:text-[#F4F7FF]'
                   }`}
                 >
-                  {item.label}
+                  <span className="relative z-10">{item.label}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="navActiveUnderline"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#477BFF] to-[#56D9FF]"
+                    />
+                  )}
                 </button>
-              ))}
-              <div className="pt-3 mt-1 border-t border-white/10">
-                <button
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                    if (onOpenResume) onOpenResume();
-                    else scrollToSection('resume');
-                  }}
-                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-white hover:bg-neutral-200 text-[#050505] font-bold text-sm shadow-md transition-colors"
-                >
-                  <FileText size={15} className="text-emerald-600" />
-                  View Resume
-                </button>
-              </div>
-            </div>
+              );
+            })}
           </div>
-        )}
+
+          {/* Right: Availability Status + Resume Download CTA */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div
+              className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono text-[#A1AABC]"
+              title="Available for AI/ML, Data Analytics & Full-Stack roles"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#20D9A0] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#20D9A0] shadow-[0_0_8px_#20D9A0]" />
+              </span>
+              <span className="hidden lg:inline text-[#F4F7FF]/90">Available</span>
+            </div>
+
+            <MagneticButton
+              as="a"
+              href="/Vikash.pdf"
+              download="Vikash_Resume.pdf"
+              strength={0.18}
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#477BFF] hover:bg-[#5b89ff] text-white text-[13px] font-semibold shadow-[0_8px_24px_-6px_rgba(71,123,255,0.6)] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#56D9FF]"
+              ariaLabel="Download Vikash Resume PDF"
+            >
+              <Download size={13} />
+              <span>Resume</span>
+            </MagneticButton>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              type="button"
+              className="md:hidden p-2 rounded-full bg-white/[0.06] border border-white/10 text-[#F4F7FF] hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#477BFF]"
+              onClick={() => setIsMenuOpen((prev) => !prev)}
+              aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isMenuOpen}
+            >
+              {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Dropdown Drawer */}
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -10, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="md:hidden mt-3 p-4 rounded-2xl bg-[#0D111B]/95 backdrop-blur-2xl border border-white/12 shadow-[0_24px_60px_rgba(0,0,0,0.85)]"
+            >
+              <div className="flex items-center justify-between px-3 pb-3 mb-2 border-b border-white/10">
+                <div className="flex items-center gap-2 text-xs font-mono text-[#A1AABC]">
+                  <span className="w-2 h-2 rounded-full bg-[#20D9A0] shadow-[0_0_8px_#20D9A0]" />
+                  <span>Available for Opportunities</span>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1">
+                {navLinks.map((item) => {
+                  const isActive = activeSection === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => scrollToSection(item.id)}
+                      className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors flex items-center justify-between ${
+                        isActive
+                          ? 'bg-[#477BFF]/15 text-[#F4F7FF] border border-[#477BFF]/30'
+                          : 'text-[#A1AABC] hover:bg-white/[0.05] hover:text-[#F4F7FF]'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#477BFF]" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="pt-3 mt-3 border-t border-white/10 grid grid-cols-2 gap-2.5">
+                <a
+                  href="/Vikash.pdf"
+                  download="Vikash_Resume.pdf"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="btn-primary py-2.5 px-3 text-xs justify-center"
+                >
+                  <Download size={14} />
+                  <span>Download CV</span>
+                </a>
+                {onOpenResume && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      onOpenResume();
+                    }}
+                    className="btn-secondary py-2.5 px-3 text-xs justify-center"
+                  >
+                    <Eye size={14} />
+                    <span>Preview CV</span>
+                  </button>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
     </header>
   );

@@ -2,49 +2,192 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-main: #080b12;
+  --bg-secondary: #0d111b;
+  --bg-elevated: #111827;
+  --glass-bg: rgba(255, 255, 255, 0.045);
+  --card-surface: rgba(255, 255, 255, 0.035);
+  --card-solid: #0d111b;
+  --accent-blue: #477bff;
+  --accent-green: #20d9a0;
+  --accent-cyan: #56d9ff;
+  --text-primary: #f4f7ff;
+  --text-secondary: #a1aabc;
+  --text-muted: #667085;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-card: rgba(255, 255, 255, 0.09);
+  --glow-blue: rgba(71, 123, 255, 0.18);
+  --glow-green: rgba(32, 217, 160, 0.12);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
   }
 
   body {
-    background-color: #050505;
-    color: #ffffff;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Minimal monochrome scrollbar with subtle emerald hover */
+  ::selection {
+    background-color: rgba(71, 123, 255, 0.32);
+    color: #f4f7ff;
+  }
+
+  /* Minimal refined dark scrollbar */
   ::-webkit-scrollbar {
     width: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #050505;
+    background: var(--bg-main);
   }
   ::-webkit-scrollbar-thumb {
-    background: #27272a;
+    background: rgba(161, 170, 188, 0.22);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #10b981;
+    background: rgba(71, 123, 255, 0.65);
+  }
+}
+
+@layer components {
+  /* Consistent Card Design System */
+  .studio-card {
+    background-color: var(--card-surface);
+    border: 1px solid var(--border-card);
+    border-radius: 20px;
+    transition:
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .studio-card:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8), 0 0 36px -18px var(--glow-blue);
+  }
+
+  /* Solid Dark Surface for Content-Heavy Cards */
+  .studio-solid-card {
+    background: linear-gradient(165deg, rgba(17, 24, 39, 0.72) 0%, rgba(13, 17, 27, 0.94) 100%);
+    border: 1px solid var(--border-card);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition:
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .studio-solid-card:hover {
+    border-color: rgba(71, 123, 255, 0.35);
+    box-shadow: 0 28px 70px -26px rgba(0, 0, 0, 0.9), 0 0 40px -16px var(--glow-blue);
+  }
+
+  /* Selective Glass Panel */
+  .glass-panel {
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-subtle);
+  }
+
+  /* Button System */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-[14px] sm:text-[15px] font-semibold text-white transition-all duration-300;
+    background-color: var(--accent-blue);
+    border-radius: 13px;
+    box-shadow: 0 10px 30px -8px rgba(71, 123, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .btn-primary:hover {
+    background-color: #5b89ff;
+    box-shadow: 0 14px 36px -6px rgba(71, 123, 255, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0) scale(0.985);
+  }
+
+  .btn-primary:focus-visible {
+    @apply outline-none ring-2 ring-[#56D9FF] ring-offset-2 ring-offset-[#080B12];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-[14px] sm:text-[15px] font-semibold text-[#F4F7FF] transition-all duration-300;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 13px;
+  }
+
+  .btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.28);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary:active {
+    transform: translateY(0) scale(0.985);
+  }
+
+  .btn-secondary:focus-visible {
+    @apply outline-none ring-2 ring-[#477BFF] ring-offset-2 ring-offset-[#080B12];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 text-[14px] font-medium text-[#A1AABC] hover:text-[#F4F7FF] transition-colors duration-200;
+    border-radius: 12px;
+  }
+
+  .btn-ghost:focus-visible {
+    @apply outline-none ring-2 ring-[#477BFF] ring-offset-2 ring-offset-[#080B12];
   }
 }
 
 @layer utilities {
+  /* Subtle Architectural Grid */
+  .bg-grid-architectural {
+    background-size: 56px 56px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  }
+
+  /* 3D Perspective Floor Grid */
+  .grid-floor-3d {
+    background-size: 56px 56px;
+    background-image:
+      linear-gradient(to right, rgba(71, 123, 255, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(86, 217, 255, 0.1) 1px, transparent 1px);
+    transform: perspective(680px) rotateX(68deg);
+    transform-origin: center bottom;
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent 85%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent 85%);
+  }
+
+  /* Fine Film Grain / Noise Texture */
+  .bg-noise-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+
   /* 3D Spatial Helpers */
   .perspective-1000 {
     perspective: 1000px;
   }
-  .perspective-1400 {
-    perspective: 1400px;
-  }
   .preserve-3d {
     transform-style: preserve-3d;
   }
-  .backface-hidden {
-    backface-visibility: hidden;
-  }
-
-  /* Depth layers inside 3D cards */
   .z-depth-10 {
     transform: translateZ(10px);
   }
@@ -54,74 +197,18 @@
   .z-depth-30 {
     transform: translateZ(30px);
   }
-  .z-depth-45 {
-    transform: translateZ(45px);
-  }
-
-  /* Pure Obsidian Black Architectural Card */
-  .obsidian-card {
-    background: linear-gradient(155deg, #0d0d0d 0%, #050505 100%);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow:
-      0 24px 55px -18px rgba(0, 0, 0, 0.85),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
-  }
-
-  /* Crisp Pure White Editorial Card */
-  .ivory-card {
-    background: linear-gradient(160deg, #ffffff 0%, #fafafa 100%);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    box-shadow:
-      0 22px 48px -20px rgba(0, 0, 0, 0.14),
-      0 2px 6px -1px rgba(0, 0, 0, 0.05),
-      inset 0 1px 0 0 #ffffff;
-  }
-
-  /* Neutral Studio Spotlight Mesh on Dark Sections */
-  .emerald-mesh-dark {
-    background-image:
-      radial-gradient(at 20% 15%, rgba(255, 255, 255, 0.06) 0px, transparent 50%),
-      radial-gradient(at 80% 10%, rgba(16, 185, 129, 0.05) 0px, transparent 42%),
-      radial-gradient(at 50% 95%, rgba(255, 255, 255, 0.04) 0px, transparent 55%);
-  }
-
-  /* Subtle Architectural Grid on Light Sections */
-  .bg-grid-light {
-    background-size: 44px 44px;
-    background-image:
-      linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
-  }
-
-  /* Subtle Architectural Grid on Dark Sections */
-  .bg-grid-dark {
-    background-size: 44px 44px;
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  }
-
-  /* 3D Perspective Floor Grid (Clean White Architectural Wireframe) */
-  .grid-floor-3d {
-    background-size: 52px 52px;
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
-    transform: perspective(640px) rotateX(68deg);
-    transform-origin: center bottom;
-    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent 85%);
-    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent 85%);
-  }
 }
 
-/* Reduced-motion safeguard */
+/* Accessibility: Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .animate-float,
-  .animate-float-3d,
+  .animate-orb-drift,
+  .animate-orb-drift-slow,
   .animate-spin-slow,
-  .animate-cube-spin,
+  .animate-pulse-slow,
   .animate-bounce,
   .animate-ping {
     animation: none !important;

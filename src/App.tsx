@@ -1,14 +1,18 @@
 import { useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
-import Experience from './components/Experience';
-import Projects from './components/Projects';
 import Skills from './components/Skills';
+import Projects from './components/Projects';
+import Experience from './components/Experience';
 import EducationCertifications from './components/EducationCertifications';
+import Highlights from './components/Highlights';
 import ResumeSection from './components/ResumeSection';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import BackgroundAtmosphere from './components/ui/BackgroundAtmosphere';
+import CursorGlow from './components/ui/CursorGlow';
 
 function App() {
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
@@ -22,23 +26,31 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050505] text-white selection:bg-white selection:text-[#050505] font-sans overflow-x-hidden">
-      <Header onOpenResume={openResumeModal} />
-      <main>
-        <Hero onOpenResume={openResumeModal} />
-        <About />
-        <Experience />
-        <Projects />
-        <Skills />
-        <EducationCertifications />
-        <ResumeSection
-          isModalOpen={isResumeModalOpen}
-          onCloseModal={closeResumeModal}
-        />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#080B12] text-[#F4F7FF] font-sans overflow-x-hidden relative">
+        <BackgroundAtmosphere />
+        <CursorGlow />
+
+        <Header onOpenResume={openResumeModal} />
+
+        <main className="relative z-10">
+          <Hero onOpenResume={openResumeModal} />
+          <About />
+          <Skills />
+          <Projects />
+          <Experience />
+          <EducationCertifications />
+          <Highlights />
+          <ResumeSection
+            isModalOpen={isResumeModalOpen}
+            onCloseModal={closeResumeModal}
+          />
+          <Contact />
+        </main>
+
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }
 
